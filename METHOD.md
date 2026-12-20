@@ -35,3 +35,5 @@ Intern's vision encoder supplies one complete input patch per convolution. The p
 ## Files
 
 One CSV per checkpoint or image condition records pass number, one-based source item number, tier, kind, zero-based selected and gold option indices, option count, correctness, adapter-reported tokens and elapsed milliseconds. For images, item numbering follows COCO rows after filtering. The GPT-2 file retains original text item numbers. The report checks item order, count, option bounds, hits, timing and metadata agreement across runs. No photos, source prompts, checkpoint files or generated text are redistributed.
+
+After measurement we also compared native Conv3d with the linear projection on COCO source items 1, 2, 3, 4, 50, 100, 150 and 200. All eight selected labels agreed. Three left-option probabilities differed, with a maximum absolute difference of 0.01113. We did not run this check on the full corpus. See [the observed runtime headers, file digests and projection checks](results/runtime.json).
