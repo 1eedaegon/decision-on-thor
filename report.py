@@ -113,6 +113,7 @@ def compare(folder, names, n, shared=False):
 
 if __name__ == "__main__":
     compare(Path("results"), TEXT, 231)
+    compare(Path("results"), ("muse", "nemotron"), 231)
     compare(Path("results"), TEXT + ("gpt2",), 231, shared=True)
     compare(Path("results"), INTERN_IMAGE, 200)
     compare(Path("results"), CLEF_IMAGE, 200)

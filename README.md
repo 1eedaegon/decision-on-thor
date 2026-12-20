@@ -2,18 +2,22 @@
 
 ## At a glance
 
-**Novyn got the most text decisions right** (203/231). **Intern was the smallest and fastest** on the full set (1.71 GB, 49 ms median). With a one-second deadline, both answered 72.29% of requests correctly.
+**Nemotron 3.5 Decision 8B** and **Novyn Muse Glimmer 1.5** tied for the highest text accuracy at 92.21%. Nemotron answered 88.31% of requests correctly within one second and Glimmer answered 73.59%. For a smaller footprint, **Intern** used 1.71 GB of weights with a 49 ms median.
 
 ### Text decisions · 231 questions
 
 | Model | Weights | Accuracy | Median ms | p95 ms | Correct within 1 s |
 |---|---:|---:|---:|---:|---:|
+| [Novyn Glimmer 1.5](results/muse.csv) | 59.56 GB | 92.21% | 511.83 | 3628.64 | 73.59% |
+| [NVIDIA Nemotron 3.5 Decision 8B](results/nemotron.csv) | 16.98 GB | 92.21% | 107.54 | 998.46 | 88.31% |
 | [Novyn Qwen4-35B-A3B](results/q4.csv) | 113.65 GB | 87.88% | 421.10 | 2614.22 | 72.29% |
 | [Cloudflare Clef-2](results/clef.csv) | 113.87 GB | 86.15% | 419.07 | 2758.53 | 72.15% |
 | [Jez-large](results/jez.csv) | 14.93 GB | 78.79% | 169.50 | 1913.07 | 70.56% |
+| [Jevstral 8B](results/jevstral.csv) | 18.02 GB | 76.19% | 83.28 | 872.94 | 75.76% |
 | [Kev-4B](results/kev.csv) | 9.45 GB | 74.46% | 161.93 | 1230.08 | 68.40% |
 | [Intern-Decision-0.8B](results/intern.csv) | 1.71 GB | 72.29% | 49.08 | 424.24 | 72.29% |
 | [Luddite Phi-4-mini](results/phi.csv) | 7.67 GB | 69.70% | 61.16 | 488.76 | 69.70% |
+| [mgraz Glimmer 1.5](results/mgraz.csv) | 56.86 GB | 64.94% | 424.13 | 12804.03 | 47.33% |
 
 ### Finding a target in a photo · 200 left/right questions
 
@@ -30,12 +34,16 @@ How often does a request finish **both correctly and on time**? Every attempt co
 
 | Text model | Correct by 250 ms | Correct by 1 s | Total ms per correct answer |
 |---|---:|---:|---:|
+| [NVIDIA Nemotron 3.5 Decision 8B](results/nemotron.csv) | 68.98% | 88.31% | 330.66 |
+| [Jevstral 8B](results/jevstral.csv) | 66.96% | 75.76% | 298.23 |
 | [Jez-large](results/jez.csv) | 64.50% | 70.56% | 579.01 |
 | [Intern-Decision-0.8B](results/intern.csv) | 63.64% | 72.29% | 172.32 |
 | [Luddite Phi-4-mini](results/phi.csv) | 63.49% | 69.70% | 196.93 |
 | [Kev-4B](results/kev.csv) | 62.63% | 68.40% | 479.27 |
+| [Novyn Glimmer 1.5](results/muse.csv) | 0.00% | 73.59% | 1085.49 |
 | [Novyn Qwen4-35B-A3B](results/q4.csv) | 0.00% | 72.29% | 977.72 |
 | [Cloudflare Clef-2](results/clef.csv) | 0.00% | 72.15% | 1076.95 |
+| [mgraz Glimmer 1.5](results/mgraz.csv) | 0.00% | 47.33% | 3853.40 |
 
 | Photo task | Correct by 250 ms | Correct by 1 s | Total ms per correct answer |
 |---|---:|---:|---:|
@@ -50,30 +58,44 @@ The text rows use 693 attempts each and the photo rows use 600 each. Thresholds 
 
 | Model | Easy /48 | Original /72 | Hard /111 | Correct /231 | Accuracy | p50 ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| [Novyn Glimmer 1.5](results/muse.csv) | 48 | 71 | 94 | 213 | 92.21% | 511.83 | 3628.64 |
+| [NVIDIA Nemotron 3.5 Decision 8B](results/nemotron.csv) | 48 | 71 | 94 | 213 | 92.21% | 107.54 | 998.46 |
 | [Novyn Qwen4-35B-A3B](results/q4.csv) | 48 | 68 | 87 | 203 | 87.88% | 421.10 | 2614.22 |
 | [Cloudflare Clef-2](results/clef.csv) | 48 | 70 | 81 | 199 | 86.15% | 419.07 | 2758.53 |
 | [Jez-large](results/jez.csv) | 48 | 70 | 64 | 182 | 78.79% | 169.50 | 1913.07 |
+| [Jevstral 8B](results/jevstral.csv) | 48 | 66 | 62 | 176 | 76.19% | 83.28 | 872.94 |
 | [Kev-4B](results/kev.csv) | 48 | 67 | 57 | 172 | 74.46% | 161.93 | 1230.08 |
 | [Intern-Decision-0.8B](results/intern.csv) | 48 | 58 | 61 | 167 | 72.29% | 49.08 | 424.24 |
 | [Luddite Phi-4-mini](results/phi.csv) | 48 | 62 | 51 | 161 | 69.70% | 61.16 | 488.76 |
+| [mgraz Glimmer 1.5](results/mgraz.csv) | 41 | 41 | 68 | 150 | 64.94% | 424.13 | 12804.03 |
 
 ### Where the models disagree
 
-These counts show how often only one model in each pair got the question right. The difference is Novyn's accuracy minus the other model's accuracy, in percentage points. The 95% intervals use paired resampling.
+These counts show how often only one model in each pair got the question right. The difference is Novyn Qwen4’s accuracy minus the other model’s accuracy, in percentage points. The 95% intervals use paired resampling.
 
-| Compared with Novyn | Only Novyn correct | Only other correct | Difference | 95% interval |
+| Compared with Novyn Qwen4 | Only Qwen4 correct | Only other correct | Difference | 95% interval |
 |---|---:|---:|---:|---:|
+| Novyn Glimmer 1.5 | 3 | 13 | -4.33 | -7.79 to -0.87 |
+| NVIDIA Nemotron 3.5 Decision 8B | 8 | 18 | -4.33 | -8.66 to +0.00 |
 | Cloudflare Clef-2 | 13 | 9 | +1.73 | -2.16 to +5.63 |
 | Jez-large | 30 | 9 | +9.09 | +3.90 to +14.29 |
+| Jevstral 8B | 34 | 7 | +11.69 | +6.49 to +16.88 |
 | Kev-4B | 38 | 7 | +13.42 | +8.23 to +19.05 |
 | Intern-Decision-0.8B | 45 | 9 | +15.58 | +9.52 to +21.65 |
 | Luddite Phi-4-mini | 50 | 8 | +18.18 | +12.12 to +24.24 |
+| mgraz Glimmer 1.5 | 63 | 10 | +22.94 | +16.45 to +29.44 |
 
-Novyn led Clef-2 by four answers overall. Their interval includes zero, so this sample leaves the direction of the difference uncertain.
+### Glimmer 1.5 and Ministral 3
+
+The [Meta base checkpoint](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) is multimodal and Apache-2.0 licensed. Both [Novyn](https://huggingface.co/novyn/Muse-Glimmer-1.5-30B-Decision-Model) and [mgraz](https://huggingface.co/mgraz/Muse-Glimmer-1.5-30B-Decisions) offer text decision interfaces. Novyn scores a numeric code for each option in one pass. The mgraz ranker scores a batch of separate prompts, one per choice. Both times cover the entire question. The ranker processed 449,174 tokens per pass including padding, compared with 192,193 for Novyn. Its p95 reached 12.80 seconds.
+
+[Nemotron 3.5 Decision](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) and [Jevstral](https://huggingface.co/AmirBraham/jevstral-8b) ran while another model service remained resident. Their timing may include resource contention. The service was paused for Glimmer. Compare small timing differences cautiously.
+
+Novyn Glimmer and Nemotron each got 213 of 231 decisions right. Each solved 10 questions the other missed. The paired difference was 0.00 points (95% interval -3.90 to +3.90). Nemotron’s median times by pass were 141.56, 107.32 and 107.40 ms. Glimmer’s were 511.83, 511.49 and 511.69 ms.
 
 ## What the photo changes
 
-For each COCO description the model chooses whether the center of the target lies in the left or right half of the image. We also asked each question without its photo. This measures left/right localization only. Always picking left scores 53%, which is what Intern did without photos.
+For each COCO description the model chooses whether the center of the target lies in the left or right half of the image. We also asked each question without the photo. This measures left/right localization only. Always picking left scores 53%, which is what Intern did without photos.
 
 | Input | Weights | Correct /200 | Accuracy | Left /106 | Right /94 | p50 ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -89,25 +111,35 @@ For each COCO description the model chooses whether the center of the target lie
 
 With photos, Clef-2 alone got 16 questions right and Intern alone got 7 right. The difference was +4.50 points for Clef-2 (95% interval +0.00 to +9.50).
 
-## All seven models on the same 194 questions
+## All eleven models on the same 194 questions
 
 The Luddite decision model built on OpenAI GPT-2 XL supports 1,024 positions. Its tokenizer puts 37 hard questions over that limit. This table excludes them from every row and reuses the remaining observations. The shorter set changes both difficulty and latency.
 
 | Model | Weights | Correct /194 | Accuracy | p50 ms | p95 ms | Correct by 250 ms | Correct by 1 s | Total ms per correct answer |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [NVIDIA Nemotron 3.5 Decision 8B](results/nemotron.csv) | 16.98 GB | 183 | 94.33% | 105.27 | 288.73 | 82.13% | 94.33% | 172.46 |
+| [Novyn Glimmer 1.5](results/muse.csv) | 59.56 GB | 181 | 93.30% | 421.64 | 1091.09 | 0.00% | 87.63% | 592.20 |
 | [Cloudflare Clef-2](results/clef.csv) | 113.87 GB | 175 | 90.21% | 400.76 | 1109.59 | 0.00% | 85.91% | 574.06 |
 | [Novyn Qwen4-35B-A3B](results/q4.csv) | 113.65 GB | 174 | 89.69% | 400.89 | 1040.93 | 0.00% | 86.08% | 576.21 |
 | [Jez-large](results/jez.csv) | 14.93 GB | 163 | 84.02% | 157.18 | 475.16 | 76.80% | 84.02% | 217.68 |
+| [Jevstral 8B](results/jevstral.csv) | 18.02 GB | 157 | 80.93% | 82.03 | 251.37 | 79.73% | 80.93% | 137.75 |
 | [Kev-4B](results/kev.csv) | 9.45 GB | 154 | 79.38% | 154.86 | 462.36 | 74.57% | 79.38% | 244.89 |
 | [Intern-Decision-0.8B](results/intern.csv) | 1.71 GB | 147 | 75.77% | 47.77 | 139.70 | 75.77% | 75.77% | 86.63 |
 | [Luddite Phi-4-mini](results/phi.csv) | 7.67 GB | 146 | 75.26% | 60.65 | 139.50 | 75.26% | 75.26% | 98.67 |
+| [mgraz Glimmer 1.5](results/mgraz.csv) | 56.86 GB | 127 | 65.46% | 356.21 | 3087.20 | 0.00% | 56.36% | 1065.24 |
 | [Luddite GPT-2 XL](results/gpt2.csv) | 3.13 GB | 88 | 45.36% | 22.34 | 66.41 | 45.36% | 45.36% | 67.20 |
+
+## Mistral 5 Flash availability
+
+[Mistral 5 Flash](https://docs.mistral.ai/models/mistral-5-flash) is an open-weight multimodal model under the Mistral 5 Ecosystem Open-Weight License. Its [13 published weight files](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/5941d164b2d55751022d52304750b9878eafac29) total **258.27 GB**, beyond this Thor’s 122 GiB of unified memory. Only 24.1B of the 422.1B parameters are active per token. The resident model still needs the other experts. We found no compatible public decision head for this release as of December 20, 2026. Latency and accuracy are unmeasured. Nemotron and Jevstral use the older Ministral 3 architecture.
+
+Two other Ministral 3B releases use different deployment formats. [Kev-Ministral](https://huggingface.co/ai-ecoverse/kev-ministral) targets browser WebGPU and [ADM-1](https://huggingface.co/Aurley/ADM-1) ships with NF4 weights. We excluded both from the BF16 comparison.
 
 ## How to read these results
 
-On December 20, 2026 (KST), one Thor in 120 W mode ran each model locally with PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1 and BF16 backbones. No paid inference was used. The timings include input preparation, any photo decoding, scoring and answer selection. Each question contributes the median of three timings to p50 and p95. Accuracy uses the first pass. All 11 conditions produced the same selection for every item across three shuffled passes.
+On December 20, 2026 (KST), one Thor in 120 W mode ran each model locally with PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1 and BF16 backbones. No paid inference was used. The timings include input preparation, any photo decoding, scoring and answer selection. Each question contributes the median of three timings to p50 and p95. Accuracy uses the first pass. Each model made the same selection on every repeat of a given item and input condition.
 
-Weights are decimal GB on disk, including any separate head or adapter. Runtime memory and temporary storage are additional. Novyn's released decision interface takes text. Cloudflare Clef-2 takes text and images. Their Qwen4-35B-A3B checkpoints differ in 23 of 33 backbone files. Jez uses Google Gemma 4 E4B, Kev uses Qwen3.5, and Luddite adapts Microsoft Phi-4-mini and OpenAI GPT-2 XL. These are community decision models.
+Weights are decimal GB on disk, including any separate head or adapter. Runtime memory and temporary storage are additional. Both Novyn decision interfaces take text. Cloudflare Clef-2 takes text and images. The Novyn Qwen4 and Clef-2 checkpoints differ in 23 of 33 backbone files. Jez uses Google Gemma 4 E4B, Kev uses Qwen3.5, and Luddite adapts Microsoft Phi-4-mini and OpenAI GPT-2 XL. Jez and Luddite are community adaptations.
 
 Public JevBench examples may overlap with training data. The results describe exact choices on these tasks. They give no measure of probability calibration or general chat quality.
 

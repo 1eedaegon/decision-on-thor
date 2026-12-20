@@ -19,11 +19,11 @@ def test_published_tables_match_measurements():
         for group in zip(*runs, strict=True):
             assert len({r["pick"] for r in group}) == 1
         if name != "gpt2":
-            check_cells(TABLE.split("## All seven models")[0], runs, name)
+            check_cells(TABLE.split("## All eleven models")[0], runs, name)
         if name not in IMAGE:
             shared = [[r for r in run if int(r["item"]) not in TOO_LONG] for run in runs]
             assert len(shared[0]) == 194
-            check_cells(TABLE.split("## All seven models")[1], shared, name)
+            check_cells(TABLE.split("## All eleven models")[1], shared, name)
 
 
 def check_cells(table, runs, name):
@@ -66,3 +66,27 @@ def test_runtime_and_file_integrity():
         measured = load(ROOT / "results" / (name + ".csv"), 200)[0]
         for row in checks:
             assert row["linear"] == int(measured[row["item"] - 1]["pick"])
+
+
+def test_reference_is_distinct_from_local_runs():
+    flash = MANIFEST["mistral_5_flash"]
+    assert flash["measured"] is False
+    assert flash["weight_bytes"] == 258266030870
+    assert "Mistral 5 Flash" in TABLE and "258.27 GB" in TABLE
+    assert len(MANIFEST["checkpoints"]) == 15
+    assert sum(c["observations"] for c in MANIFEST["checkpoints"].values()) == 9912
+
+
+def test_glimmer_and_nemotron_pair():
+    from report import paired
+
+    def answers(name):
+        run = load(ROOT / "results" / (name + ".csv"), 231)[0]
+        return [int(r["correct"]) for r in run]
+
+    assert paired(answers("muse"), answers("nemotron")) == (10, 10, 0.0, -3.9, 3.9)
+    assert "10 questions" in TABLE
+    for name in ("muse", "mgraz", "jevstral", "nemotron"):
+        assert MANIFEST["checkpoints"][name]["other_model_resident"] == (
+            name in ("jevstral", "nemotron")
+        )

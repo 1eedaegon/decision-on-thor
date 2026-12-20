@@ -29,9 +29,23 @@ Download the following Hugging Face snapshots at the linked revisions. Review th
 
 Put the [Jez source](https://github.com/pragmaticfrontier/jez/tree/bf7c158169e5ff1db75a4b3ef3e1161cd5f50e91) in `jezcode` and [Kev source](https://github.com/jaredpalmer/kev/tree/2074cc44256200bb37540103fa4572901faa10f3) in `kevcode`. Use Kev via PYTHONPATH with the listed torch version. Put the [Kev-4B adapter](https://huggingface.co/jaredpalmer/kev-4b/tree/6cfce5c2fa4b4bd64026336ab649c5ca78857d52) and [Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base/tree/1001bb4d826a52d1f399e183466143f4da7b741b) in the standard HF cache under `hub/`. Retain the snapshot directories and offline reference files. The two Luddite checkpoints ship identical model code.
 
+### Additional text checkpoints
+
+Use `$DATA/extra` for the following directories. Keep the two Novyn packages apart because both provide a module named `decision_head`. The supplied commands start fresh Python processes with the intended import order.
+
+| Directory under extra | Pinned release |
+|---|---|
+| meta | [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa) |
+| novyn | [Novyn Muse Glimmer decision head](https://huggingface.co/novyn/Muse-Glimmer-1.5-30B-Decision-Model/tree/4b85e1e6dfd03e9bfe0583248759e48256ed5b43) |
+| mgraz | [mgraz Glimmer BF16 ranker](https://huggingface.co/mgraz/Muse-Glimmer-1.5-30B-Decisions/tree/713812f39a816b5d8235224beffd7ba510f31df9) |
+| nemo | [Nemotron 3.5 Decision 8B BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/tree/cb83b363e8cbef0b2345a5f656eee0c5fc820146) |
+| source | [Jevstral code](https://github.com/AmirBraham/jevstral/tree/2753171f7c454589019c6be21e67c6359db91e3e) |
+| jevs | [Jevstral weights](https://huggingface.co/AmirBraham/jevstral-8b/tree/2470bfd847cf983b9056a0e73e5f0c5edf5efea9) with the stage4/final subtree |
+| hub | [Ministral 3 8B Base](https://huggingface.co/mistralai/Ministral-3-8B-Base-2512/tree/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef) in the standard HF cache. Use the four indexed shards. Skip the duplicate consolidated file. |
+
 ## Execution
 
-Use one process per command. The Clef-2 command runs its three workloads in sequence. Stop other GPU inference jobs first. Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare a separate cache for each verified Qwen4 snapshot. Keeping both caches requires about 82 GB of scratch space. Check the available disk and unified memory first. The loader rejects an existing cache during preparation. Skip that preparation command when reusing a cache from the same snapshot.
+Use one process per command. The Clef-2 command runs its three workloads in sequence. For an isolated run stop other inference jobs first. The original Nemotron and Jevstral runs had a second service resident, as described in [the method](METHOD.md). Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare a separate cache for each verified Qwen4 snapshot. Keeping both caches requires about 82 GB of scratch space. Check the available disk and unified memory first. The loader rejects an existing cache during preparation. Skip that preparation command when reusing a cache from the same snapshot.
 
 ```bash
 set -eu
@@ -54,12 +68,25 @@ export CLEF_DIR="$DATA/clef"
 export PYTHONPATH="$CLEF_DIR:$PYTHONPATH"
 python -m qwen_loader --clef
 python -m bench clef_all fresh
+export EXTRA_DIR="$DATA/extra"
+export PYTHONPATH="$EXTRA_DIR:$EXTRA_DIR/novyn:$EXTRA_DIR/mgraz:$EXTRA_DIR/source/src:$STUDY"
+export HF_HUB_CACHE="$EXTRA_DIR/hub"
+for model in nemotron jevstral
+do
+  python -P -m bench "$model" fresh
+done
+export HF_DEACTIVATE_ASYNC_LOAD=1
+for model in muse mgraz
+do
+  python -P -m bench "$model" fresh
+done
 python - <<'PYTHON'
 from pathlib import Path
 from report import CLEF_IMAGE, INTERN_IMAGE, TEXT, compare
 
 folder = Path("fresh")
 compare(folder, TEXT, 231)
+compare(folder, ("muse", "nemotron"), 231)
 compare(folder, TEXT + ("gpt2",), 231, shared=True)
 compare(folder, INTERN_IMAGE, 200)
 compare(folder, CLEF_IMAGE, 200)
@@ -67,4 +94,4 @@ compare(folder, ("clef_photo", "photo"), 200)
 PYTHON
 ```
 
-The Clef-2 process prints eight additional projection checks after timing. Run `python report.py` from the repository to recompute the published metrics from the CSVs. For weight sizes, sum the byte counts per model under `weight_bytes` in [the runtime manifest](results/runtime.json) and divide by 10⁹. Run `python -m pytest -q --cov=clef_adapter --cov=adapters --cov=bench --cov=qwen_loader --cov=report --cov-fail-under=80` for fixture tests. Fresh runs reject existing output paths. A partial file indicates an incomplete run.
+The Clef-2 process prints eight additional projection checks after timing. Run `python report.py` from the repository to recompute the published metrics from the CSVs. For weight sizes, sum the byte counts per model under `weight_bytes` in [the runtime manifest](results/runtime.json) and divide by 10⁹. Run `python -m pytest -q --cov=glimmer --cov=ministral --cov=local_checkpoint --cov=clef_adapter --cov=adapters --cov=bench --cov=qwen_loader --cov=report --cov-fail-under=80` for fixture tests. Fresh runs reject existing output paths. A partial file indicates an incomplete run.

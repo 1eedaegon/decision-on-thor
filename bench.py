@@ -9,7 +9,9 @@ import sys
 import time
 from pathlib import Path
 
-TEXT = ("q4", "clef", "jez", "kev", "intern", "phi")
+GLIMMER = ("muse", "mgraz")
+MINISTRAL = ("nemotron", "jevstral")
+TEXT = ("q4", "clef", "jez", "kev", "intern", "phi") + GLIMMER + MINISTRAL
 TOO_LONG = frozenset(
     (
         121,
@@ -246,6 +248,14 @@ def main(name, output):
         import clef_adapter
 
         predict, patch, native = clef_adapter.load()
+    elif name in MINISTRAL:
+        import ministral
+
+        predict = getattr(ministral, name)()
+    elif name in GLIMMER:
+        import glimmer
+
+        predict = getattr(glimmer, name)()
     else:
         predict = getattr(adapters, "intern" if name in INTERN_IMAGE else name)()
     with torch.inference_mode():

@@ -64,6 +64,30 @@
       "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
       "observations": 600,
       "sha256": "8017d206a6d735eb2a562941a58eb4906a1e09aea227f80613b2236f1f3b6915"
+    },
+    "muse": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 693,
+      "sha256": "23a714bd85177837c70717ce803515afc1861e41e5b40234d1f577e675afb454",
+      "other_model_resident": false
+    },
+    "mgraz": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 693,
+      "sha256": "0b269a01bd2dd77c5a833c10a7d2f97cdf3da77866c91e2c7eeb5ce862341b4d",
+      "other_model_resident": false
+    },
+    "nemotron": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 693,
+      "sha256": "d61105838e67ba7e18aa0a56c63d1ca11a76de7e14efe874c1a6396ce737fd25",
+      "other_model_resident": true
+    },
+    "jevstral": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 693,
+      "sha256": "350ac3b0d824874be16eba684e26374a34434465215761ab993c0b09a13117fa",
+      "other_model_resident": true
     }
   },
   "qwen4": {
@@ -96,6 +120,20 @@
     },
     "gpt2": {
       "checkpoint": 3125118140
+    },
+    "muse": {
+      "backbone": 59553432752,
+      "head": 6789200
+    },
+    "mgraz": {
+      "checkpoint": 56863849648
+    },
+    "nemotron": {
+      "checkpoint": 16979143792
+    },
+    "jevstral": {
+      "backbone": 17836123192,
+      "adapter_and_head": 186793887
     }
   },
   "clef_runner_sha256": {
@@ -205,5 +243,18 @@
         "left_delta": 0.0002051158808171749
       }
     ]
+  },
+  "mistral_5_flash": {
+    "measured": false,
+    "release": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "revision": "5941d164b2d55751022d52304750b9878eafac29",
+    "weight_bytes": 258266030870
+  },
+  "additional_runner_sha256": {
+    "bench.py": "639bd4c394c15d9c7431d250d7111359096db7ccf2fe768ef4ac13749041b40c",
+    "adapters.py": "63e2b513722341792d30963b3f0dfda869aabb28451cb73712fa349cb98ca94d",
+    "glimmer.py": "b43b65688628aebbf187b36771a083282121b2f4c096ad3346a9d49f64ae74b2",
+    "ministral.py": "c4eff845652991eddde176b6456624a36ec247a6b479aaa259725a7c152513c6",
+    "local_checkpoint.py": "682c0ad30c0ca12822526820c56a4fb08c7f92d2e40cd8d7b7465b9bd6eb54a9"
   }
 }
