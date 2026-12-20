@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-TEXT = ("q4", "jez", "kev", "intern", "phi")
+TEXT = ("q4", "clef", "jez", "kev", "intern", "phi")
 TOO_LONG = frozenset(
     (
         121,
@@ -51,7 +51,9 @@ TOO_LONG = frozenset(
         231,
     )
 )
-IMAGE = ("photo", "blind")
+INTERN_IMAGE = ("photo", "blind")
+CLEF_IMAGE = ("clef_photo", "clef_blind")
+IMAGE = INTERN_IMAGE + CLEF_IMAGE
 FIELDS = ["run", "item", "tier", "kind", "pick", "gold", "options", "correct", "tokens", "ms"]
 
 
@@ -111,7 +113,7 @@ def photos(show):
 
 def dataset(name):
     if name in IMAGE:
-        data = list(photos(name == "photo"))
+        data = list(photos(name in ("photo", "clef_photo")))
         size = 200
     else:
         data = [
@@ -185,6 +187,35 @@ def measure(name, data, predict, sync, dest):
     partial.rename(dest)
 
 
+def workloads(name):
+    if name == "clef_all":
+        return ("clef",) + CLEF_IMAGE
+    if name not in TEXT + IMAGE + ("gpt2",):
+        raise ValueError(name)
+    return (name,)
+
+
+def check_projection(data, predict, patch, native):
+    """Compare the two vision kernels after all timed work."""
+    linear = patch.proj
+
+    def score(layer, item):
+        patch.proj = layer
+        probs, _ = predict(item)
+        labels = item["labels"]
+        return labels.index(choose(labels, probs)), probs["left"]
+
+    try:
+        for number in (1, 2, 3, 4, 50, 100, 150, 200):
+            item = data[number - 1][2]
+            a, p = score(native, item)
+            b, q = score(linear, item)
+            row = {"item": number, "native": a, "linear": b, "left_delta": abs(p - q)}
+            print(json.dumps(row), flush=True)
+    finally:
+        patch.proj = linear
+
+
 def main(name, output):
     import numpy as np
     import torch
@@ -192,8 +223,7 @@ def main(name, output):
 
     import adapters
 
-    if name not in TEXT + IMAGE + ("gpt2",):
-        raise ValueError(name)
+    tasks = workloads(name)
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
@@ -207,14 +237,24 @@ def main(name, output):
         torch.cuda.get_device_name(),
         flush=True,
     )
-    verify_inputs(name)
-    data = dataset(name)
-    dest = Path(output) / (name + ".csv")
-    if dest.exists():
-        raise FileExistsError(dest)
-    predict = getattr(adapters, "intern" if name in IMAGE else name)()
+    for task in tasks:
+        verify_inputs(task)
+        dest = Path(output) / (task + ".csv")
+        if dest.exists() or dest.with_suffix(".partial").exists():
+            raise FileExistsError(dest)
+    if tasks[0] in ("clef",) + CLEF_IMAGE:
+        import clef_adapter
+
+        predict, patch, native = clef_adapter.load()
+    else:
+        predict = getattr(adapters, "intern" if name in INTERN_IMAGE else name)()
     with torch.inference_mode():
-        measure(name, data, predict, torch.cuda.synchronize, dest)
+        for task in tasks:
+            measure(
+                task, dataset(task), predict, torch.cuda.synchronize, Path(output) / (task + ".csv")
+            )
+        if name == "clef_all":
+            check_projection(dataset("clef_photo"), predict, patch, native)
 
 
 if __name__ == "__main__":

@@ -104,12 +104,25 @@ def load(root):
     return predict
 
 
-if __name__ == "__main__":
+def prepare_cache(clef: bool):
     from accelerate import init_empty_weights
     from transformers import AutoConfig, Qwen4MoeForConditionalGeneration
 
-    base = Path("base")
+    base = Path("clef" if clef else "base")
+    dest = (base if clef else Path(".")) / "ple.bin"
+    if dest.exists():
+        raise FileExistsError(dest)
+    temporary = dest.with_suffix(".partial")
     with init_empty_weights():
         empty = Qwen4MoeForConditionalGeneration(AutoConfig.from_pretrained(str(base)))
-    pack(base, index_for(base), Path("ple.partial"), empty.get_parameter(PLE + ".weight").shape)
-    Path("ple.partial").rename("ple.bin")
+    pack(base, index_for(base), temporary, empty.get_parameter(PLE + ".weight").shape)
+    dest.hardlink_to(temporary)
+    temporary.unlink()
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clef", action="store_true", help="Pack the Clef-2 snapshot")
+    prepare_cache(parser.parse_args().clef)

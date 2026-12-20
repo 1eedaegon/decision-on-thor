@@ -3,7 +3,6 @@
   "hardware": "Jetson AGX Thor",
   "power_mode": "120W",
   "python": "3.12.3",
-  "runner_commit": "bcc7d6a281c5537084d7d754a01a3360f6300ae7",
   "runtime_fields": [
     "torch",
     "torch.version.cuda",
@@ -50,6 +49,21 @@
       "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
       "observations": 693,
       "sha256": "f601ab58483fa8d4621fc0cc9b51047bb9f3724d889bf4636e36fa1b4863fcd2"
+    },
+    "clef": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 693,
+      "sha256": "99dfbaa9e4cbcbb394df5f37175c7d96a7611c72fd852fad7d1cb36d5d0434e8"
+    },
+    "clef_photo": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 600,
+      "sha256": "d4b38e4950c22dac93ddbeb0aa91a8e16d21a5861d28a0854624885ed2e17e0b"
+    },
+    "clef_blind": {
+      "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+      "observations": 600,
+      "sha256": "8017d206a6d735eb2a562941a58eb4906a1e09aea227f80613b2236f1f3b6915"
     }
   },
   "qwen4": {
@@ -57,54 +71,139 @@
     "head_rows_equal": 255,
     "modeling_qwen4_moe_sha256": "6e0bac4c340c90ece8ecfceb5e7ce461266c76c5ea762546377bbf83dee0d9ce"
   },
-  "vision_projection_check": [
-    {
-      "item": 1,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.0
+  "initial_runner_commit": "bcc7d6a281c5537084d7d754a01a3360f6300ae7",
+  "weight_bytes": {
+    "q4": {
+      "backbone": 113646722552,
+      "head": 2089040
     },
-    {
-      "item": 2,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.0
+    "clef": {
+      "backbone": 113646722552,
+      "head": 218363968
     },
-    {
-      "item": 3,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.0
+    "kev": {
+      "backbone": 9319828056,
+      "adapter": 129924032
     },
-    {
-      "item": 4,
-      "native": 0,
-      "linear": 0,
-      "left_delta": 0.0
+    "jez": {
+      "checkpoint": 14926114988
     },
-    {
-      "item": 50,
-      "native": 0,
-      "linear": 0,
-      "left_delta": 0.00939909357099633
+    "intern": {
+      "checkpoint": 1706034736
     },
-    {
-      "item": 100,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.0
+    "phi": {
+      "checkpoint": 7672066184
     },
-    {
-      "item": 150,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.010857562545911303
-    },
-    {
-      "item": 200,
-      "native": 1,
-      "linear": 1,
-      "left_delta": 0.011127433478017701
+    "gpt2": {
+      "checkpoint": 3125118140
     }
-  ]
+  },
+  "clef_runner_sha256": {
+    "bench.py": "7625be9770e6c821d42aafcb0c94a62dccebbdac24fe70ce3eaaa1a85a7cf290",
+    "adapters.py": "63e2b513722341792d30963b3f0dfda869aabb28451cb73712fa349cb98ca94d",
+    "qwen_loader.py": "a7d63912e061819a67c3ec8d123c6680fc6ab07ec038c555fbacdb9043e49743",
+    "clef_adapter.py": "2e6f7d66a19ed286e6044fa3a677ecbf1fcebb17adffcd28c6f65606bb2367fa"
+  },
+  "vision_projection_checks": {
+    "intern": [
+      {
+        "item": 1,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0
+      },
+      {
+        "item": 2,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0
+      },
+      {
+        "item": 3,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0
+      },
+      {
+        "item": 4,
+        "native": 0,
+        "linear": 0,
+        "left_delta": 0.0
+      },
+      {
+        "item": 50,
+        "native": 0,
+        "linear": 0,
+        "left_delta": 0.00939909357099633
+      },
+      {
+        "item": 100,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0
+      },
+      {
+        "item": 150,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.010857562545911303
+      },
+      {
+        "item": 200,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.011127433478017701
+      }
+    ],
+    "clef": [
+      {
+        "item": 1,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.00019001099281013012
+      },
+      {
+        "item": 2,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.00045276200398802757
+      },
+      {
+        "item": 3,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.09358328580856323
+      },
+      {
+        "item": 4,
+        "native": 0,
+        "linear": 0,
+        "left_delta": 0.001336514949798584
+      },
+      {
+        "item": 50,
+        "native": 0,
+        "linear": 0,
+        "left_delta": 0.00012868642807006836
+      },
+      {
+        "item": 100,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0011397060006856918
+      },
+      {
+        "item": 150,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 5.882466211915016e-05
+      },
+      {
+        "item": 200,
+        "native": 1,
+        "linear": 1,
+        "left_delta": 0.0002051158808171749
+      }
+    ]
+  }
 }

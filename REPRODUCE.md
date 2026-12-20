@@ -21,6 +21,7 @@ Download the following Hugging Face snapshots at the linked revisions. Review th
 |---|---|
 | base | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c06f0c19d9411aba77f8d5948f69ae825c7161cb) |
 | novyn | [Novyn Qwen4 decision head](https://huggingface.co/novyn/Qwen4-35B-A3B-Decision-Model/tree/9f47c59895bd247ca46c11e4d66fb43c5a17c075) |
+| clef | [Cloudflare Clef-2](https://huggingface.co/Cloudflare/clef-2/tree/0fe0dd34811ce7402715d7f37ea48ae3147394df) including the joint head and processor |
 | jez | [Jez-large](https://huggingface.co/pragmaticfrontier/jez-large-1.0.0/tree/c6f511cf031cdcf8119fd67954e2fcbc6d3f2dbf) |
 | intern | [Intern-Decision-0.8B](https://huggingface.co/internlm/Intern-Decision-0.8B/tree/42457fafd13d10d0b0d9be46cb30a23caa409994) |
 | phi | [Luddite Decisions Phi-4-mini](https://huggingface.co/TechLuddite/Luddite-Decisions-Phi-4-mini/tree/916836425c00fe41c1ea0140de19be6eb8c83920) |
@@ -30,7 +31,7 @@ Put the [Jez source](https://github.com/pragmaticfrontier/jez/tree/bf7c158169e5f
 
 ## Execution
 
-Use one process per workload. Stop other GPU inference jobs first. Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare it once per verified base snapshot.
+Use one process per command. The Clef-2 command runs its three workloads in sequence. Stop other GPU inference jobs first. Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare a separate cache for each verified Qwen4 snapshot. Keeping both caches requires about 82 GB of scratch space. Check the available disk and unified memory first. The loader rejects an existing cache during preparation. Skip that preparation command when reusing a cache from the same snapshot.
 
 ```bash
 set -eu
@@ -49,7 +50,21 @@ for model in q4 jez kev phi gpt2 intern photo blind
 do
   python -m bench "$model" fresh
 done
-python -c 'from report import *; compare(Path("fresh"),TEXT,231); compare(Path("fresh"),TEXT+("gpt2",),231,shared=True); compare(Path("fresh"),IMAGE,200)'
+export CLEF_DIR="$DATA/clef"
+export PYTHONPATH="$CLEF_DIR:$PYTHONPATH"
+python -m qwen_loader --clef
+python -m bench clef_all fresh
+python - <<'PYTHON'
+from pathlib import Path
+from report import CLEF_IMAGE, INTERN_IMAGE, TEXT, compare
+
+folder = Path("fresh")
+compare(folder, TEXT, 231)
+compare(folder, TEXT + ("gpt2",), 231, shared=True)
+compare(folder, INTERN_IMAGE, 200)
+compare(folder, CLEF_IMAGE, 200)
+compare(folder, ("clef_photo", "photo"), 200)
+PYTHON
 ```
 
-Run `python report.py` from the repository to recompute the published tables. Run `python -m pytest -q --cov=adapters --cov=bench --cov=qwen_loader --cov=report --cov-fail-under=80` for fixture tests. Fresh runs reject existing output paths. A partial file indicates an incomplete run.
+The Clef-2 process prints eight additional projection checks after timing. Run `python report.py` from the repository to recompute the published metrics from the CSVs. For weight sizes, sum the byte counts per model under `weight_bytes` in [the runtime manifest](results/runtime.json) and divide by 10⁹. Run `python -m pytest -q --cov=clef_adapter --cov=adapters --cov=bench --cov=qwen_loader --cov=report --cov-fail-under=80` for fixture tests. Fresh runs reject existing output paths. A partial file indicates an incomplete run.

@@ -15,3 +15,7 @@ pillow==13.0.0
 scipy==1.18.1
 pytest==9.2.0
 pytest-cov==7.1.0
+
+# Clef-2 processor dependencies
+xgrammar==0.2.9
+apache-tvm-ffi==0.1.16
