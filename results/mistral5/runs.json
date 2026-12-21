@@ -1,0 +1,72 @@
+{
+  "nano": {
+    "profile": "Nano Best",
+    "started": "2026-12-21T23:44:31+09:00",
+    "slots": 0,
+    "model_bytes": 58510837120,
+    "model_sha256": "e48b54426894d4eb86e13927a19609d6bfef94aacf197681c86a90a049e66d6b",
+    "resident_gib": 51.37,
+    "cache_gib": 0,
+    "plan_gib": 52.19,
+    "startup_ms": 18723.14,
+    "warmup_ms": 553.5816,
+    "warmup_read_bytes": 44621824,
+    "sha256": "3a3cb9b5698c9eca4829117549a5092d1dc736ddf289776a2863600ab5bfef98"
+  },
+  "balanced4096": {
+    "profile": "Flash Balanced",
+    "started": "2026-12-22T00:16:00+09:00",
+    "slots": 4096,
+    "model_bytes": 158274979200,
+    "model_sha256": "83381daff64de58265787abe2f41cb5ce6aac0e5bd5daba342931fcb008ea470",
+    "resident_gib": 16.76,
+    "cache_gib": 27.56,
+    "plan_gib": 45.76,
+    "startup_ms": 6199.15,
+    "warmup_ms": 10946.9881,
+    "warmup_read_bytes": 55967260672,
+    "sha256": "2f78d2df14891d97f9a4efc0bf5610ee7829ae6a6ee75734436a9b6591ed8ac4"
+  },
+  "balanced8000": {
+    "profile": "Flash Balanced",
+    "started": "2026-12-22T00:18:11+09:00",
+    "slots": 8000,
+    "model_bytes": 158274979200,
+    "model_sha256": "83381daff64de58265787abe2f41cb5ce6aac0e5bd5daba342931fcb008ea470",
+    "resident_gib": 16.76,
+    "cache_gib": 53.83,
+    "plan_gib": 72.03,
+    "startup_ms": 6760.26,
+    "warmup_ms": 10868.7876,
+    "warmup_read_bytes": 55967260672,
+    "sha256": "36e81ab2b82475e3483db429b9367faa2ee7d5dd7b4f827621e440d525063bf2"
+  },
+  "smallest4096": {
+    "profile": "Flash Smallest",
+    "started": "2026-12-22T00:46:26+09:00",
+    "slots": 4096,
+    "model_bytes": 143609595264,
+    "model_sha256": "82751e3a9b1fb5b5f7520e633ebb6ec414adb2e40539d7017aecdfc0e2b7e5f6",
+    "resident_gib": 16.76,
+    "cache_gib": 24.61,
+    "plan_gib": 42.81,
+    "startup_ms": 6215.72,
+    "warmup_ms": 10120.0806,
+    "warmup_read_bytes": 50589528064,
+    "sha256": "eb3e89404be6bf9fc743d7c37df1612f46ff254b64ce8d52419e1ddd62f8af7c"
+  },
+  "smallest8000": {
+    "profile": "Flash Smallest",
+    "started": "2026-12-22T00:48:36+09:00",
+    "slots": 8000,
+    "model_bytes": 143609595264,
+    "model_sha256": "82751e3a9b1fb5b5f7520e633ebb6ec414adb2e40539d7017aecdfc0e2b7e5f6",
+    "resident_gib": 16.76,
+    "cache_gib": 48.07,
+    "plan_gib": 66.26,
+    "startup_ms": 6579.72,
+    "warmup_ms": 10143.8752,
+    "warmup_read_bytes": 50589528064,
+    "sha256": "ea59e24d5a3411a27a4d9c82a5e89d7e649d128e7b00af96cfe69890c14a960d"
+  }
+}

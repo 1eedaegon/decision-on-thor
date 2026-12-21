@@ -41,6 +41,20 @@ On a separate invoice workflow, Nemotron matched the full action set in 43/72 po
 
 This single-pass pilot covers six public Decision Index tasks. Clef-2 itself was not rerun on this suite. The percentages describe this sample only. [Task scores, four workflow evaluations and reproduction steps](CLEF_EVALS.md) are separate from the three-pass results above.
 
+### Mistral 5 Preview · 12 short text decisions
+
+**Nano Best** answered eight questions correctly within one second. **Flash** ran from local NVMe on a single Thor with 122 GiB of memory. Neither Flash file met the one-second deadline.
+
+| Model | File GiB | Expert slots | Correct | Median ms | p95 ms | Correct by 1 s |
+|---|---:|---:|---:|---:|---:|---:|
+| [Nano Best](results/mistral5/nano.json) | 54.49 | resident | 8/12 | 298.77 | 576.55 | 8/12 |
+| [Flash Balanced](results/mistral5/balanced4096.json) | 147.41 | 4096 | 7/12 | 9173.39 | 12186.58 | 0/12 |
+| [Flash Balanced](results/mistral5/balanced8000.json) | 147.41 | 8000 | 7/12 | 7278.78 | 10210.63 | 0/12 |
+| [Flash Smallest](results/mistral5/smallest4096.json) | 133.75 | 4096 | 8/12 | 8835.47 | 13392.24 | 0/12 |
+| [Flash Smallest](results/mistral5/smallest8000.json) | 133.75 | 8000 | 8/12 | 7154.07 | 12049.67 | 0/12 |
+
+This [separate deployment test](MISTRAL5.md) ranks answer letters with general-purpose GGUF models in one DwarfStar pass. The models assigned very little probability to the allowed letters, so these scores apply only to forced choices. The main 231-question comparison uses decision models in Transformers.
+
 ## Results by deadline
 
 How often does a request finish **both correctly and on time**? Every attempt counts, including mistakes and late answers. The last column divides total processing time by the number of correct answers, so mistakes also cost time.
@@ -144,15 +158,15 @@ The Luddite decision model built on OpenAI GPT-2 XL supports 1,024 positions. It
 
 ## Mistral 5 Flash availability
 
-[Mistral 5 Flash](https://docs.mistral.ai/models/mistral-5-flash) is an open-weight multimodal model under the Mistral 5 Ecosystem Open-Weight License. Its [13 published weight files](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/5941d164b2d55751022d52304750b9878eafac29) total **258.27 GB**, beyond this Thor’s 122 GiB of unified memory. Only 24.1B of the 422.1B parameters are active per token. The resident model still needs the other experts. We found no compatible public decision head for this release as of December 20, 2026. Latency and accuracy are unmeasured. Nemotron and Jevstral use the older Ministral 3 architecture.
+[Mistral 5 Flash](https://docs.mistral.ai/models/mistral-5-flash) is an open-weight multimodal model under the Mistral 5 Ecosystem Open-Weight License. Its [13 published weight files](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/5941d164b2d55751022d52304750b9878eafac29) total **258.27 GB**, beyond this Thor’s 122 GiB of unified memory. Only 24.1B of the 422.1B parameters are active per token. The [streaming test](MISTRAL5.md) keeps the complete quantized file on NVMe and caches a subset of experts in memory. We measured two GGUF conversions with ordinary next-token scores. The original checkpoint remains unmeasured. We found no compatible public decision head for this release as of December 20, 2026. Nemotron and Jevstral use the older Ministral 3 architecture.
 
 Two other Ministral 3B releases use different deployment formats. [Kev-Ministral](https://huggingface.co/ai-ecoverse/kev-ministral) targets browser WebGPU and [ADM-1](https://huggingface.co/Aurley/ADM-1) ships with NF4 weights. We excluded both from the BF16 comparison.
 
 ## How to read these results
 
-On December 20, 2026 (KST), one Thor in 120 W mode ran each model locally with PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1 and BF16 backbones. No paid inference was used. The timings include input preparation, any photo decoding, scoring and answer selection. Each question contributes the median of three timings to p50 and p95. Accuracy uses the first pass. Each model made the same selection on every repeat of a given item and input condition.
+For the three-pass text and photo comparisons on December 20, 2026 (KST), one Thor in 120 W mode ran each model locally with PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1 and BF16 backbones. No paid inference was used. The timings include input preparation, any photo decoding, scoring and answer selection. Each question contributes the median of three timings to p50 and p95. Accuracy uses the first pass. Each model made the same selection on every repeat of a given item and input condition.
 
-Weights are decimal GB on disk, including any separate head or adapter. Runtime memory and temporary storage are additional. Both Novyn decision interfaces take text. Cloudflare Clef-2 takes text and images. The Novyn Qwen4 and Clef-2 checkpoints differ in 23 of 33 backbone files. Jez uses Google Gemma 4 E4B, Kev uses Qwen3.5, and Luddite adapts Microsoft Phi-4-mini and OpenAI GPT-2 XL. Jez and Luddite are community adaptations.
+The three-pass tables report weights in decimal GB on disk, including any separate head or adapter. Runtime memory and temporary storage are additional. Both Novyn decision interfaces take text. Cloudflare Clef-2 takes text and images. The Novyn Qwen4 and Clef-2 checkpoints differ in 23 of 33 backbone files. Jez uses Google Gemma 4 E4B, Kev uses Qwen3.5, and Luddite adapts Microsoft Phi-4-mini and OpenAI GPT-2 XL. Jez and Luddite are community adaptations.
 
 Public JevBench examples may overlap with training data. The results describe exact choices on these tasks. They give no measure of probability calibration or general chat quality.
 

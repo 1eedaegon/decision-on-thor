@@ -1,0 +1,217 @@
+[
+  {
+    "item": 34,
+    "tier": "easy",
+    "kind": "choice",
+    "sha256": "43e5a7df7c299cadb52045d0d5e3f87ce807384ae1067a158c50333504a135b0",
+    "pick": 0,
+    "gold": 0,
+    "correct": 1,
+    "ms": 273.5925,
+    "read_bytes": 0,
+    "tokens": 87,
+    "log_probs": [
+      -22.0968342,
+      -25.6238327,
+      -23.7016907,
+      -25.2357769,
+      -25.9629784
+    ]
+  },
+  {
+    "item": 94,
+    "tier": "original",
+    "kind": "choice",
+    "sha256": "66fa18794179f8d01c2ac22126faec87016484579ec76358a53056439fd37b29",
+    "pick": 3,
+    "gold": 3,
+    "correct": 1,
+    "ms": 287.0836,
+    "read_bytes": 0,
+    "tokens": 96,
+    "log_probs": [
+      -28.7321625,
+      -29.5508823,
+      -28.7256756,
+      -22.7788143
+    ]
+  },
+  {
+    "item": 216,
+    "tier": "hard",
+    "kind": "choice",
+    "sha256": "2988d1a920141875c9b4431ab37d6a23820b3c54b0794cbd2ce082d6e29df722",
+    "pick": 0,
+    "gold": 1,
+    "correct": 0,
+    "ms": 450.87,
+    "read_bytes": 0,
+    "tokens": 215,
+    "log_probs": [
+      -23.9337349,
+      -24.4432716,
+      -26.2451229,
+      -26.0201283
+    ]
+  },
+  {
+    "item": 22,
+    "tier": "easy",
+    "kind": "noul",
+    "sha256": "1382dcd84f0350cc872f750fb36ad5141bd38b9a43e18faabaef603f4c2ee7df",
+    "pick": 0,
+    "gold": 0,
+    "correct": 1,
+    "ms": 237.2114,
+    "read_bytes": 0,
+    "tokens": 76,
+    "log_probs": [
+      -19.7982941,
+      -23.6477375
+    ]
+  },
+  {
+    "item": 59,
+    "tier": "original",
+    "kind": "noul",
+    "sha256": "c7b99a46b6ce9159ac30b66b3d0b2740e8f2a62c9ad231e8b07f6b45db5ea22f",
+    "pick": 0,
+    "gold": 1,
+    "correct": 0,
+    "ms": 283.748,
+    "read_bytes": 0,
+    "tokens": 106,
+    "log_probs": [
+      -24.4999447,
+      -24.6194687
+    ]
+  },
+  {
+    "item": 223,
+    "tier": "hard",
+    "kind": "noul",
+    "sha256": "eb4aef66fc787ec16de1de0c2de390e541f57e284285222b86f439c38dacfa89",
+    "pick": 0,
+    "gold": 1,
+    "correct": 0,
+    "ms": 576.5547,
+    "read_bytes": 0,
+    "tokens": 330,
+    "log_probs": [
+      -19.1267548,
+      -21.2657776
+    ]
+  },
+  {
+    "item": 41,
+    "tier": "easy",
+    "kind": "choice",
+    "sha256": "79457839beb5400ea26b44d210cc272bd140dedf144dfae2bfbd5e88f2b82df7",
+    "pick": 4,
+    "gold": 4,
+    "correct": 1,
+    "ms": 305.4658,
+    "read_bytes": 0,
+    "tokens": 116,
+    "log_probs": [
+      -25.0267372,
+      -26.4951477,
+      -24.8963604,
+      -24.9129562,
+      -17.0823002
+    ]
+  },
+  {
+    "item": 64,
+    "tier": "original",
+    "kind": "choice",
+    "sha256": "b0022137a4222d1caae3a774ccede5f516b8a32388fb74b1c07cb864e42fac37",
+    "pick": 2,
+    "gold": 2,
+    "correct": 1,
+    "ms": 285.6072,
+    "read_bytes": 0,
+    "tokens": 105,
+    "log_probs": [
+      -23.6475811,
+      -24.8505249,
+      -20.6981735,
+      -24.2167854,
+      -24.6304188
+    ]
+  },
+  {
+    "item": 212,
+    "tier": "hard",
+    "kind": "choice",
+    "sha256": "ade495e50d14aa8d9b17f31ab1e5d803d2023d0a009ae760f77a58618887b855",
+    "pick": 1,
+    "gold": 1,
+    "correct": 1,
+    "ms": 493.0432,
+    "read_bytes": 0,
+    "tokens": 261,
+    "log_probs": [
+      -22.1776543,
+      -17.4249973,
+      -21.4230461,
+      -23.2304668,
+      -26.1411133
+    ]
+  },
+  {
+    "item": 37,
+    "tier": "easy",
+    "kind": "choice",
+    "sha256": "974661c72c55fe77fc4e9283ca63f0a99f48592af6723556421f3dda760c6ceb",
+    "pick": 0,
+    "gold": 0,
+    "correct": 1,
+    "ms": 309.6423,
+    "read_bytes": 0,
+    "tokens": 118,
+    "log_probs": [
+      -16.0690823,
+      -24.6927128,
+      -24.1198196,
+      -24.4433231,
+      -25.7788715
+    ]
+  },
+  {
+    "item": 75,
+    "tier": "original",
+    "kind": "score",
+    "sha256": "fac2e20e7cf41e93f071afa291808dc0843110c3e83258815cc0602d0af68121",
+    "pick": 2,
+    "gold": 1,
+    "correct": 0,
+    "ms": 292.0715,
+    "read_bytes": 0,
+    "tokens": 107,
+    "log_probs": [
+      -20.5075283,
+      -20.1240101,
+      -19.9642658,
+      -22.5067291
+    ]
+  },
+  {
+    "item": 179,
+    "tier": "hard",
+    "kind": "score",
+    "sha256": "94476367e8becc13eb52dbb7e169ce0548e02fd89a8663bc1a20ec6a0383e5fd",
+    "pick": 2,
+    "gold": 2,
+    "correct": 1,
+    "ms": 448.0588,
+    "read_bytes": 0,
+    "tokens": 220,
+    "log_probs": [
+      -20.795187,
+      -22.3479671,
+      -19.5819302,
+      -23.1937733
+    ]
+  }
+]
