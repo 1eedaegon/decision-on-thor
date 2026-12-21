@@ -47,7 +47,7 @@ def predictor(model, processor, api):
     return predict
 
 
-def load():
+def load(factory=predictor):
     import joint_schema_model as api
     import torch
     from safetensors.torch import load_file
@@ -72,4 +72,4 @@ def load():
     head = api.JointSchemaHead(**options)
     head.load_state_dict(load_file(folder / "joint_head.safetensors"), strict=True)
     model = api.ClefModel(backbone, head.to(device="cuda:0", dtype=torch.bfloat16))
-    return predictor(model.eval().requires_grad_(False), processor, api), patch, native
+    return factory(model.eval().requires_grad_(False), processor, api), patch, native

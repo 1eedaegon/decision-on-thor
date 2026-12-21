@@ -28,6 +28,19 @@
 | [Cloudflare Clef-2](results/clef_photo.csv) | 113.87 GB | 92.00% | 648.66 | 725.30 | 92.00% |
 | [Intern-Decision-0.8B](results/photo.csv) | 1.71 GB | 87.50% | 106.70 | 122.33 | 87.50% |
 
+### Tasks from the Clef-2 evaluation · 408 requests
+
+**Nemotron** finished 231 requests correctly within a second. **Intern** answered faster at the median and used one tenth of the weight storage. Each request counts once and every field must be correct.
+
+| Model | Weights | Fully correct | Median ms | p95 ms | Fully correct by 1 s |
+|---|---:|---:|---:|---:|---:|
+| [Nemotron 3.5 Decision 8B](results/clef-evals/nemotron-index.jsonl) | 16.98 GB | 382/408 (93.63%) | 446.19 | 5510.79 | 231/408 (56.62%) |
+| [Intern-Decision-0.8B](results/clef-evals/intern-index.jsonl) | 1.71 GB | 138/408 (33.82%) | 191.33 | 1911.43 | 124/408 (30.39%) |
+
+On a separate invoice workflow, Nemotron matched the full action set in 43/72 policy decisions at a median of 43.08 seconds per invoice. Intern matched 14/72 at 7.45 seconds.
+
+This single-pass pilot covers six public Decision Index tasks. Clef-2 itself was not rerun on this suite. The percentages describe this sample only. [Task scores, four workflow evaluations and reproduction steps](CLEF_EVALS.md) are separate from the three-pass results above.
+
 ## Results by deadline
 
 How often does a request finish **both correctly and on time**? Every attempt counts, including mistakes and late answers. The last column divides total processing time by the number of correct answers, so mistakes also cost time.

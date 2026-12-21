@@ -27,13 +27,17 @@ def jevstral():
     return lambda item: jevs_predict(engine, to_request, SERVE, item)
 
 
-def nemotron():
+def load_nemotron():
     from nemo import modeling_nemotron_decision as api
 
     folder = Path(os.environ["EXTRA_DIR"]).resolve() / "nemo"
     if Path(api.__file__).resolve().parent != folder:
         raise ValueError("Use the pinned NVIDIA decision implementation")
-    model = load_cuda(api.NemotronForDecision, folder)
+    return load_cuda(api.NemotronForDecision, folder)
+
+
+def nemotron():
+    model = load_nemotron()
 
     def predict(item):
         out = model.system_one(**request(item))
