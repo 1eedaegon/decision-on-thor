@@ -28,7 +28,18 @@
 | [Cloudflare Clef-2](results/clef_photo.csv) | 113.87 GB | 92.00% | 648.66 | 725.30 | 92.00% |
 | [Intern-Decision-0.8B](results/photo.csv) | 1.71 GB | 87.50% | 106.70 | 122.33 | 87.50% |
 
-[Additional image datasets](VISION.md) cover visual reasoning, real scenes and screen targets. We have verified the inputs for these tasks.
+### Visual reasoning, scenes and screen targets
+
+**Clef-2** found 400 of 501 mobile targets versus 16 for Intern. Across all screens its median response took 2.24 seconds. On real-scene letter questions, **Intern** delivered 272 correct answers within one second versus 76 for Clef-2.
+
+| Task | Intern accuracy · median | Clef-2 accuracy · median |
+|---|---:|---:|
+| MMStar · 1,500 | 47.33% · 100 ms | 68.20% · 595 ms |
+| RealWorldQA letters · 438 | 62.10% · 167 ms | 77.17% · 1,037 ms |
+| RealWorldQA adapted menus · 327 | 51.68% · 165 ms | 74.62% · 1,018 ms |
+| ScreenSpot-v2 grid · 1,272 | 1.81% · 259 ms | 70.60% · 2,240 ms |
+
+One isolated pass per model. The menu and grid tasks use adapted formats. Screen accuracy measures a point inside the target on a screenshot. [Detailed results, text controls and p95](VISION.md) · [Rerun on Thor](VISION.md#run-both-models-on-thor) · [Per-request records](results/vision)
 
 ### Tasks from the Clef-2 evaluation · 408 requests
 
@@ -41,7 +52,7 @@
 
 On a separate invoice workflow, Nemotron matched the full action set in 43/72 policy decisions at a median of 43.19 seconds per invoice. Intern matched 14/72 at 7.43 seconds.
 
-This single-pass pilot covers six public Decision Index tasks. Clef-2 itself was not rerun on this suite. The percentages describe this sample only. [Task scores, four workflow evaluations and reproduction steps](CLEF_EVALS.md) are separate from the three-pass results above.
+This single-pass pilot covers six public Decision Index tasks. Clef-2 itself was not rerun on this suite. The percentages describe this sample only. [Task scores, four workflow evaluations and reproduction steps](CLEF_EVALS.md) are separate from the three-pass text and left/right photo results.
 
 ### Mistral 5 Preview · 12 short text decisions
 

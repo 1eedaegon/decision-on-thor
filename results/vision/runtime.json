@@ -1,0 +1,75 @@
+{
+  "date_kst": "2026-12-22",
+  "device": "NVIDIA Jetson AGX Thor Developer Kit",
+  "power_mode": "120W",
+  "system": "L4T R38.2.2",
+  "driver": "580.00",
+  "precision": "BF16",
+  "batch": 1,
+  "seed": 42,
+  "warmups_per_task": 3,
+  "passes": 1,
+  "versions": "2.9.0 13.0 5.27.1 NVIDIA Thor",
+  "checkpoints": {
+    "internlm/Intern-Decision-0.8B": "42457fafd13d10d0b0d9be46cb30a23caa409994",
+    "Cloudflare/clef-2": "0fe0dd34811ce7402715d7f37ea48ae3147394df"
+  },
+  "ple_sha256": "e777baa9cd999d82c13ff4abefdf3ba2fe50be385ede6b959313bf99526536bd",
+  "runner_sha256": {
+    "vision_bench.py": "43e14a2491228999c571d960e9c0074495924ff4c48ba9ae223909430ff3532c",
+    "vision_data.py": "01d9e2d0146568f0a9197edc2f39ee301d42947a8cef6f2c2ac041d9ac00769e",
+    "adapters.py": "63e2b513722341792d30963b3f0dfda869aabb28451cb73712fa349cb98ca94d",
+    "qwen_loader.py": "a7d63912e061819a67c3ec8d123c6680fc6ab07ec038c555fbacdb9043e49743",
+    "clef_adapter.py": "d76a1d413a311debabd99810b729d26f6039ae03e1b03ae73364a717053f03bb",
+    "report.py": "517e1507bdee13d10d124a5bc89be328512a03e2e51c067d54793d8546ec92da"
+  },
+  "prepared_sha256": {
+    "mm_blind.jsonl": "947d2dc2c9f8ba522d8c25c7b65712d0281720995fbcdb5a43060da9bbc38e69",
+    "mm.jsonl": "af798efd13e897abd57eb147df52f336a0bdce4de0e8bef78de30a2a94b2e6d3",
+    "real_mc.jsonl": "7ed3324d9d4f218aede74962b39461f5383acd30f188e8c3875e122b0ea96ce2",
+    "real_menu.jsonl": "5cf764e0db6867589335348082a2fd7dd97640fcf789e84fcf9dd3fb21d9c47f",
+    "screen.jsonl": "3b3c0faf602ceee7c1cc6cb0d4723615ed984a77a68429bf31268c2a5bf217a8"
+  },
+  "runs": {
+    "intern": {
+      "start": "2026-12-22T13:45:21+09:00",
+      "end": "2026-12-22T13:57:16+09:00",
+      "samples": 665,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "max_sampling_gap_seconds": 2,
+      "min_available_gib": 106.73,
+      "peak_gpu_util_pct": 96,
+      "tegra_samples": 712,
+      "peak_gpu_temp_c": 58.75,
+      "peak_vin_w": 103.078
+    },
+    "clef": {
+      "start": "2026-12-22T13:57:20+09:00",
+      "end": "2026-12-22T15:25:09+09:00",
+      "samples": 4858,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "max_sampling_gap_seconds": 4,
+      "min_available_gib": 38.07,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 5250,
+      "peak_gpu_temp_c": 61.59,
+      "peak_vin_w": 107.31
+    }
+  },
+  "files": {
+    "intern/mm.jsonl": "f47ce57ba68a55988bb3aac135003027b86afb11f5a9269de3eed54e53eec40f",
+    "intern/mm_blind.jsonl": "4dfc2ab7005917bebdfe7f84238f5fe258e36d10fb58b66b68554dbfdb9c9040",
+    "intern/real_mc.jsonl": "e379d9ce21d69613cc3bd31d5cd29a06691fda495e6dc3e489ed6afb4390856f",
+    "intern/real_menu.jsonl": "1b1911a768e68ce4dcd7c5b35cc6501ec9cfd1860cb94f9deba0a50f3ea31450",
+    "intern/screen.jsonl": "f92c242405f56607ed8cc58211f3f114c70bb19b85feab96bcfb20bf95885256",
+    "clef/mm.jsonl": "d4a4cac2684e11338d514b1b15513c353ccbd126ce112ced980f6856ce63bb7c",
+    "clef/mm_blind.jsonl": "39b16391bc4049155b326dc09cf3dcf67ba9213cca6eff14532b500ec04469f9",
+    "clef/real_mc.jsonl": "8806e7142c39437749d412dc3838d02e015205e750053e74b5623489381b34fc",
+    "clef/real_menu.jsonl": "4532ba219e05820f665c112df0a6399e0346e60339f878a9f36d0cb36cc1ff85",
+    "clef/screen.jsonl": "5aee42f00bae955d71f44100399778037ebd6bebb08eeb19cc051041eda647b2"
+  }
+}

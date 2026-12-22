@@ -1,30 +1,85 @@
-# Image benchmarks beyond left and right
+# Image decisions on Jetson AGX Thor
 
-The [photo comparison](README.md#what-the-photo-changes) measures one task on 200 COCO examples. We retrieved and checked three additional public releases on December 22, 2026. The counts below describe available questions. Neither Clef-2 nor Intern has a score on these releases in this study.
+**Clef-2 found 400 of 501 mobile targets.** Intern found 16. On all platforms combined, Clef-2 took 2.24 seconds at the median. For real scenes with a one-second deadline, Intern returned 272 correct letter answers versus 76 for Clef-2. With no deadline Clef-2 answered 66 more correctly.
 
-| Question a user might ask | Pinned release | Verified questions | Proposed measure |
-|---|---|---:|---|
-| Does seeing the image improve the answer? | [MMStar](https://huggingface.co/datasets/Lin-Chen/MMStar/tree/bc98d668301da7b14f648724866e57302778ab27) | 1,500 | Exact option accuracy, per-domain accuracy and change without the image |
-| Can it interpret a real scene? | [RealWorldQA](https://huggingface.co/datasets/xai-org/RealworldQA/tree/17e7f75e092e47169732462ea3cdfebe911105dd) | 765 | Accuracy on the 438 letter-choice questions, with the other 327 reported separately |
-| Which part of the screen should I tap? | [ScreenSpot-v2](https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2/tree/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c) | 1,272 | First predicted point inside target, by platform and target type |
+We measured 3,537 image requests and 1,500 text controls per model. These are local results for the decision formats below. In particular, the menus and coordinate grid change the tasks. Avoid comparing them directly with official leaderboard scores or averaging the rows.
 
-## First choice for decision heads
+## Accuracy and time to a decision
 
-Start with **MMStar**. The [paper](https://arxiv.org/abs/2403.20330) describes the visual selection criteria. The validation set has 250 questions each in coarse perception, fine-grained perception, instance reasoning, logical reasoning, mathematics and science/technology. All 1,500 indices are unique and cover 18 subcategories. The original A–D labels let both decision heads choose from the same set. Always choosing the most frequent letter would get 447/1,500 (29.8%).
+Intern-Decision-0.8B has 1.71 GB of weights and Cloudflare Clef-2 has 113.87 GB. Reachable counts items where a correct answer or coordinate was available. Every attempt stays in the denominator. The last column is the median input length.
 
-Keep the question and option order fixed. Pair each image run with a text-only run on the same items. Report both gains and regressions by item, median and p95 latency including image decoding, and the fraction of all attempts correct within one second. Use the same isolation check as the [Thor reruns](ISOLATION.md). Model-specific visual token counts and resizing should accompany the results.
+| Task and model | Correct | Median ms | p95 ms | Correct by 1 s | Reachable | Tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| MMStar · Intern | 710/1500 (47.33%) | 99.64 | 156.92 | 710/1500 (47.33%) | 1500/1500 | 409 |
+| MMStar · Clef-2 | 1023/1500 (68.20%) | 595.47 | 972.96 | 982/1500 (65.47%) | 1500/1500 | 386 |
+| MMStar without image · Intern | 410/1500 (27.33%) | 51.91 | 60.82 | 410/1500 (27.33%) | 1500/1500 | 220 |
+| MMStar without image · Clef-2 | 491/1500 (32.73%) | 364.82 | 430.42 | 491/1500 (32.73%) | 1500/1500 | 201 |
+| RealWorldQA letters · Intern | 272/438 (62.10%) | 167.25 | 188.70 | 272/438 (62.10%) | 438/438 | 717 |
+| RealWorldQA letters · Clef-2 | 338/438 (77.17%) | 1037.10 | 1151.52 | 76/438 (17.35%) | 438/438 | 685 |
+| RealWorldQA adapted menus · Intern | 169/327 (51.68%) | 164.76 | 190.34 | 169/327 (51.68%) | 324/327 | 694 |
+| RealWorldQA adapted menus · Clef-2 | 244/327 (74.62%) | 1018.34 | 1309.52 | 61/327 (18.65%) | 324/327 | 655 |
+| ScreenSpot-v2 grid · Intern | 23/1272 (1.81%) | 259.42 | 309.04 | 23/1272 (1.81%) | 1243/1272 | 1518 |
+| ScreenSpot-v2 grid · Clef-2 | 898/1272 (70.60%) | 2239.69 | 2478.71 | 0/1272 (0.00%) | 1243/1272 | 1968 |
 
-## Real-world scenes and UI targets
+## How often the picture helps
 
-RealWorldQA mixes answer formats. The prompt asks for a letter on 438 items and a direct answer on 327. All 438 letter keys are A through D. Selecting the subset by prompt instructions prevents the answer key from influencing selection. Do not supply a menu derived from the gold direct answers. Scores on the subset cannot stand in for a full test score.
+A gain means a wrong answer became correct when the image was present. A loss means the reverse. Each comparison pairs the same 1,500 MMStar questions.
 
-ScreenSpot-v2 contains 501 mobile, 334 desktop and 437 web tasks. Of the mobile tasks, 290 target text and 211 target icons. Count each instruction separately even when screenshots repeat. Use the source pixel coordinates and keep the original annotations intact. Intersect the target rectangle with the visible screen for point scoring. In the mobile file, record 450 (one-based) extends one pixel beyond the right edge when interpreted as x, y, width and height. All 1,272 references resolve to an image.
+| Model | Gains | Losses | Net change in percentage points |
+|---|---:|---:|---:|
+| Intern | 428 | 128 | +20.00 |
+| Clef-2 | 632 | 100 | +35.47 |
 
-A decision model that only ranks preselected screen regions also needs a candidate generator. Measure candidate coverage separately and count missing targets as failures in the end-to-end metric. Never construct candidates from the reference boxes. A single screenshot test cannot tell whether a tap actually completed an app task.
+| MMStar domain with image | Intern | Clef-2 | Reachable |
+|---|---:|---:|---:|
+| coarse perception | 157/250 (62.80%) | 184/250 (73.60%) | 250/250 |
+| fine-grained perception | 104/250 (41.60%) | 165/250 (66.00%) | 250/250 |
+| instance reasoning | 143/250 (57.20%) | 187/250 (74.80%) | 250/250 |
+| logical reasoning | 121/250 (48.40%) | 189/250 (75.60%) | 250/250 |
+| math | 101/250 (40.40%) | 160/250 (64.00%) | 250/250 |
+| science & technology | 84/250 (33.60%) | 138/250 (55.20%) | 250/250 |
 
-## Data checks
+## Where screen targeting fails
 
-We verified the published file digests, inspected the Parquet schemas, checked the images with Pillow, and matched the three UI annotation files to the original ZIP. The [file inventory](results/vision-sources.json) records exact revisions, byte sizes and SHA-256 values. Dataset files and prompts stay outside this repository.
+| Platform | Intern | Clef-2 | Reachable |
+|---|---:|---:|---:|
+| desktop | 6/334 (1.80%) | 231/334 (69.16%) | 327/334 |
+| mobile | 16/501 (3.19%) | 400/501 (79.84%) | 499/501 |
+| web | 1/437 (0.23%) | 267/437 (61.10%) | 417/437 |
+
+| Target type | Intern | Clef-2 | Reachable |
+|---|---:|---:|---:|
+| icon | 7/554 (1.26%) | 338/554 (61.01%) | 527/554 |
+| text | 16/718 (2.23%) | 560/718 (77.99%) | 716/718 |
+
+Intern returned the same bin pair (2, 3) on 656 of 1,272 instructions. Its 23 hits fell below a constant screen-center point (31 hits). Clef-2 missed 374 targets, including 216 icons. Neither model is ready for unattended taps under this protocol.
+
+## What the inputs measure
+
+- [MMStar](https://huggingface.co/datasets/Lin-Chen/MMStar/tree/bc98d668301da7b14f648724866e57302778ab27) covers six domains. We kept the original question, answer order and option letters in both conditions. One row (856 in file order) offers A–C, the rest A–D. Always choosing B, the most common answer, gives 447/1,500 (29.80%). See the [paper](https://arxiv.org/abs/2403.20330) for dataset design.
+- [RealWorldQA](https://huggingface.co/datasets/xai-org/RealworldQA/tree/17e7f75e092e47169732462ea3cdfebe911105dd) has 438 prompts requesting a letter. We extracted only their listed labels. For the 327 direct responses we removed the direct-answer suffix and offered menus based on the question, such as 0–20 for counts, a color list or yes/no. Two sign questions used English Tesseract words from the resized picture. Menus use no reference answers. We matched case-insensitively, counted the three missing answers as failures and kept this adaptation separate from the original letter task. Neither subset is a full free-response score.
+- [ScreenSpot-v2](https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2/tree/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c) asks where to tap. Both heads picked one of 32 percentage bins from the left and one of 32 from the top in a single forward pass. We supplied no boxes, overlays or candidate regions. The point is `((x + 0.5) × width / 32, (y + 0.5) × height / 32)` in original pixels, using zero-based bins. A hit requires both coordinates inside the visible portion of the reference rectangle, including its boundary. Mobile row 450 extends one pixel beyond the right edge. We included repeated screenshots with different instructions and counted all 29 targets that fall between grid centers as misses. A static screenshot cannot establish app launch, tap execution or task completion.
+
+## Runtime and evidence
+
+We ran a single pass per condition on December 22, 2026 on a Jetson AGX Thor Developer Kit, 120 W mode. Each model ran in its own process, Intern first, with the same Torch 2.9.0, CUDA 13.0, Transformers 5.27.1, BF16, SDPA, four CPU threads and batch size one. Both used the same [projection workaround](adapters.py). We used each checkpoint’s own processor, tokenizer and decision head. Clef-2 kept the packed BF16 embedding on CPU through a file mapping. Intern used its included inference engine. Both used the fallback for linear attention. Weight sizes refer to checkpoint storage.
+
+Before loading each checkpoint we dropped Linux file caches and checked that no GPU compute client was present. We sampled process ownership throughout both jobs. All 5,523 samples had at most one compute PID and none belonged to another process group. Maximum gaps were two seconds for Intern and four for Clef-2, so we cannot rule out shorter activity between samples.
+
+We converted to RGB, preserved aspect ratio and limited the longer edge to 896 pixels without upscaling before encoding PNGs. Native image processors can resize further. Tokens in the table include the schema, text and any visual tokens. We reset the shuffle seed to 42 for each task. The first three requests of each task warmed the model and were then timed again in the complete pass. The image run preceded the text-only control. These are single-pass latencies and do not estimate run-to-run variation.
+
+Timing starts after CUDA synchronization and includes schema construction, decoding the prepared PNG when present, model preprocessing, transfer, forward pass, choice selection and final CUDA synchronization. It excludes downloads, offline resizing, OCR, model load, scoring, network calls and UI actions. The p95 uses the nearest rank. Correct within one second divides timely hits by **all** attempts, including misses.
+
+[Source hashes](results/vision-sources.json) identify the seven files. [Runtime and digests](results/vision/runtime.json) identify checkpoints, runners, prepared manifests, time windows, telemetry and all ten result files. [Intern](results/vision/intern) and [Clef-2](results/vision/clef) records contain one-based source row IDs (per platform for ScreenSpot), groups, input fingerprints, zero-based choices, correctness, coverage, input token counts and elapsed milliseconds. The MMStar pair shares a fingerprint of the underlying item even when the image is withheld. Images, questions and answer keys stay outside the repository.
+
+## Verify the published results
+
+From the checkout root, use Python 3.12 with no GPU or third-party Python packages. The second command also needs jq and sha256sum. The report checks paired cases and recomputes the tables. To independently check the grades, pass the prepared source data as shown [below](#run-both-models-on-thor).
+
+```bash
+python3 vision_report.py
+(cd results/vision && jq -r '.files | to_entries[] | "\(.value)  \(.key)"' runtime.json | sha256sum --check)
+```
 
 ## Download and verify
 
@@ -73,4 +128,55 @@ for platform, count in (("mobile", 501), ("desktop", 334), ("web", 437)):
     assert len(rows) == count and all(r["img_filename"] in images for r in rows)
     print(platform, len(rows), Counter(r["data_type"] for r in rows))
 PY
+```
+
+## Run both models on Thor
+
+First run the [new Thor workspace block](REPLAY.md#prepare-a-new-thor-workspace) at the repository root, then the [dataset commands](#download-and-verify) in the same Bash shell. Skip the three text checkpoints and workflow setup. Allow about 170 GiB of free space for the models, environment, downloads and temporary packed embedding. Use an English Tesseract installation for the two sign questions. We used version 5.5.2. The workspace guide describes the cuDSS package difference in the fresh environment.
+
+```bash
+set -euo pipefail
+tesseract --version
+tesseract --list-langs | grep -x eng
+cd "$DATA"
+python - <<'PY'
+from huggingface_hub import snapshot_download
+snapshot_download("internlm/Intern-Decision-0.8B",
+    revision="42457fafd13d10d0b0d9be46cb30a23caa409994", local_dir="intern")
+snapshot_download("Cloudflare/clef-2",
+    revision="0fe0dd34811ce7402715d7f37ea48ae3147394df", local_dir="clef")
+PY
+```
+
+Review the downloaded model code before loading it. The processor uses the custom code in the pinned checkpoint. Prepare images once and verify that the labels and input fingerprints reproduce the published grades. If reusing the same workspace, skip the two preparation commands for outputs that already exist. Packing the BF16 embedding writes a 40,960,917,504-byte file.
+
+```bash
+cd "$DATA"
+export CLEF_DIR="$DATA/clef" PYTHONPATH="$STUDY:$DATA:$DATA/clef"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+export USE_HUB_KERNELS=NO DISABLE_KERNEL_MAPPING=1
+python -m vision_data "$VISION" "$WORK/prepared"
+python -m vision_report --prepared "$WORK/prepared"
+python -m qwen_loader --clef
+```
+
+Use a dedicated, idle Thor in 120 W mode. The loop checks for other GPU compute processes. It never stops services. As in the measurement, the privileged command drops system-wide disk caches before loading each checkpoint, which can slow down other users of the machine. Run only on an authorized benchmark host. The replay guard checks GPU ownership about once a second and stops the child process on failure. Inspect the exit status before using any results.
+
+```bash
+cd "$DATA"
+nvpmodel -q | grep 120W
+OUT="$(mktemp -d "$WORK/vision-run.XXXXXXXX")"
+echo "$OUT"
+for model in intern clef; do
+  test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader,nounits)"
+  sync
+  printf '3\n' | sudo /usr/bin/tee /proc/sys/vm/drop_caches >/dev/null
+  sleep 3
+  awk '/MemAvailable:/ {exit !($2 > 103809024)}' /proc/meminfo
+  python -m replay run "$OUT/$model.log" python -u -m vision_bench \
+    "$model" "$WORK/prepared" "$OUT/$model"
+  tail -5 "$OUT/$model.log"
+done
+python -m vision_report "$OUT" --prepared "$WORK/prepared"
 ```
