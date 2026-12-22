@@ -87,6 +87,41 @@ def test_glimmer_and_nemotron_pair():
     assert paired(answers("muse"), answers("nemotron")) == (10, 10, 0.0, -3.9, 3.9)
     assert "10 questions" in TABLE
     for name in ("muse", "mgraz", "jevstral", "nemotron"):
-        assert MANIFEST["checkpoints"][name]["other_model_resident"] == (
-            name in ("jevstral", "nemotron")
+        assert MANIFEST["checkpoints"][name]["other_model_resident"] is False
+
+
+def test_isolated_remeasurement():
+    audit = json.loads((ROOT / "results/isolation.json").read_text())
+    assert audit["power_mode"] == MANIFEST["power_mode"]
+    assert audit["date_kst"] == "2026-12-22"
+    assert set(audit["runner_sha256"]) == {
+        "bench.py",
+        "adapters.py",
+        "ministral.py",
+        "local_checkpoint.py",
+        "clef_evals.py",
+        "workflow_eval.py",
+    }
+    for name, digest in audit["runner_sha256"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
+    paths = {"nemotron.csv", "jevstral.csv"} | {
+        f"clef-evals/{model}-{task}.jsonl"
+        for model in ("intern", "nemotron")
+        for task in ("index", "workflows")
+    }
+    assert set(audit["runs"]) == paths
+    for path in paths:
+        run = audit["runs"][path]
+        assert (
+            run["sha256"]
+            == hashlib.sha256((ROOT / "results" / path).read_bytes()).hexdigest()
         )
+        assert run["external_compute_samples"] == run["compute_pids_before"] == 0
+        assert run["max_compute_pids"] == 1
+        assert run["samples"] > 50 and run["min_available_gib"] > 8
+        assert 0 < run["peak_gpu_util_pct"] <= 100
+        assert run["peak_gpu_temp_c"] > 0 and run["peak_vin_w"] > 0
+        if path.endswith(".csv"):
+            record = MANIFEST["checkpoints"][Path(path).stem]
+            assert record["date_kst"] == audit["date_kst"]
+            assert record["sha256"] == run["sha256"]

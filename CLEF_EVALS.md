@@ -1,6 +1,6 @@
 # Clef-2 benchmarks on Thor
 
-**2026-12-21 · Local pilot.** This compares two open checkpoints on benchmarks used in the [Clef-2 release](https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/README.md#results). The release reports internal tests and does not identify an exact input revision. Clef-2 itself was not rerun here. The 113.87 GB BF16 checkpoint would not fit alongside an active service. No Clef-2 model-card values enter our measurements. The earlier Clef-2 results on JevBench and photos remain [separate](README.md).
+**2026-12-22 · Isolated rerun.** This compares two open checkpoints on benchmarks used in the [Clef-2 release](https://huggingface.co/Cloudflare/clef-2/blob/0fe0dd34811ce7402715d7f37ea48ae3147394df/README.md#results). The release reports internal tests and does not identify an exact input revision. Clef-2 itself was not rerun here. The [rerun](ISOLATION.md) kept the two original checkpoints and case lists fixed to test the effect of removing the background service. No Clef-2 model-card values enter our measurements. The earlier Clef-2 results on JevBench and photos remain [separate](README.md).
 
 ## Decision Index
 
@@ -8,18 +8,18 @@
 
 | Task | Metric | Model | Cases | Score | Median ms | p95 ms | All correct by 1 s |
 |---|---|---|---:|---:|---:|---:|---:|
-| BFCL | All tools correct | Intern | 64 | 70.31% | 192.76 | 449.93 | 45/64 |
-| BFCL | All tools correct | Nemotron | 64 | 100.00% | 327.24 | 1033.70 | 59/64 |
-| API-Bank | Correct API | Intern | 64 | 21.88% | 1874.76 | 2020.87 | 0/64 |
-| API-Bank | Correct API | Nemotron | 64 | 90.62% | 5119.71 | 6090.13 | 0/64 |
-| Home appliances | All fields correct | Intern | 88 | 0.00% | 734.63 | 769.69 | 0/88 |
-| Home appliances | All fields correct | Nemotron | 88 | 100.00% | 1752.22 | 2100.98 | 0/88 |
-| MuSR | Accuracy | Intern | 64 | 53.12% | 176.20 | 222.48 | 34/64 |
-| MuSR | Accuracy | Nemotron | 64 | 85.94% | 415.01 | 627.27 | 55/64 |
-| VAST | Macro-F1 | Intern | 64 | 21.49% | 57.29 | 70.61 | 20/64 |
-| VAST | Macro-F1 | Nemotron | 64 | 87.30% | 111.52 | 266.95 | 56/64 |
-| CLadder | Accuracy | Intern | 64 | 39.06% | 56.49 | 70.77 | 25/64 |
-| CLadder | Accuracy | Nemotron | 64 | 95.31% | 108.92 | 198.99 | 61/64 |
+| BFCL | All tools correct | Intern | 64 | 70.31% | 184.08 | 411.76 | 45/64 |
+| BFCL | All tools correct | Nemotron | 64 | 100.00% | 325.34 | 1008.24 | 58/64 |
+| API-Bank | Correct API | Intern | 64 | 21.88% | 1692.11 | 1802.12 | 0/64 |
+| API-Bank | Correct API | Nemotron | 64 | 90.62% | 5109.97 | 6128.70 | 0/64 |
+| Home appliances | All fields correct | Intern | 88 | 0.00% | 735.22 | 763.16 | 0/88 |
+| Home appliances | All fields correct | Nemotron | 88 | 100.00% | 1758.95 | 2096.91 | 0/88 |
+| MuSR | Accuracy | Intern | 64 | 53.12% | 175.79 | 223.23 | 34/64 |
+| MuSR | Accuracy | Nemotron | 64 | 85.94% | 414.55 | 628.05 | 55/64 |
+| VAST | Macro-F1 | Intern | 64 | 21.49% | 58.27 | 70.49 | 20/64 |
+| VAST | Macro-F1 | Nemotron | 64 | 87.30% | 111.39 | 265.62 | 56/64 |
+| CLadder | Accuracy | Intern | 64 | 39.06% | 56.93 | 71.07 | 25/64 |
+| CLadder | Accuracy | Nemotron | 64 | 95.31% | 109.23 | 199.59 | 61/64 |
 
 On the appliance simulator, Intern answered 683 of 1,590 fields correctly (42.96%) and completed zero cases exactly. Nemotron answered all 1,590 fields correctly across 88 distinct inputs. Neither model finished an entire case correctly within a second. These are generated scenarios with a limited set of rules. They do not establish performance on unseen devices.
 
@@ -27,7 +27,7 @@ The [overview](README.md) pools all 408 requests, counting a case only when ever
 
 ## WorkflowEvals
 
-**Invoice processing exposed a large gap between choosing the main action and getting every detail right.** Nemotron matched the main action 66 times in 72 policy decisions, but matched the complete action set, including arguments, only 43 times. Its median time was 43.08 seconds per invoice across all three policies. Intern took 7.45 seconds and matched the complete set 14 times. For security incidents Intern matched two more action sets than Nemotron in a small 24-case sample.
+**Invoice processing exposed a large gap between choosing the main action and getting every detail right.** Nemotron matched the main action 66 times in 72 policy decisions, but matched the complete action set, including arguments, only 43 times. Its median time was 43.19 seconds per invoice across all three policies. Intern took 7.43 seconds and matched the complete set 14 times. For security incidents Intern matched two more action sets than Nemotron in a small 24-case sample.
 
 Times cover 24 cases per workflow and model, with all policies for one case timed together. A dash marks a metric the workflow does not define.
 
@@ -35,14 +35,14 @@ Times cover 24 cases per workflow and model, with all policies for one case time
 
 | Workflow | Model | Exact action set | Primary action | Median ms | p95 ms |
 |---|---|---:|---:|---:|---:|
-| Invoice processing | Intern | 14/72 (19.44%) | 53/72 (73.61%) | 7448.02 | 16197.17 |
-| Invoice processing | Nemotron | 43/72 (59.72%) | 66/72 (91.67%) | 43082.09 | 95328.45 |
-| Customer service | Intern | 20/72 (27.78%) | — | 530.38 | 738.67 |
-| Customer service | Nemotron | 47/72 (65.28%) | — | 1205.94 | 1843.66 |
-| Agent trace | Intern | — | 12/48 (25.00%) | 1141.41 | 1757.04 |
-| Agent trace | Nemotron | — | 28/48 (58.33%) | 3827.86 | 6119.29 |
-| Security incidents | Intern | 17/24 (70.83%) | — | 408.13 | 763.68 |
-| Security incidents | Nemotron | 15/24 (62.50%) | — | 1097.92 | 2498.75 |
+| Invoice processing | Intern | 14/72 (19.44%) | 53/72 (73.61%) | 7426.68 | 16146.04 |
+| Invoice processing | Nemotron | 43/72 (59.72%) | 66/72 (91.67%) | 43193.33 | 95376.60 |
+| Customer service | Intern | 20/72 (27.78%) | — | 531.17 | 740.07 |
+| Customer service | Nemotron | 47/72 (65.28%) | — | 1214.88 | 1856.48 |
+| Agent trace | Intern | — | 12/48 (25.00%) | 1143.62 | 1718.61 |
+| Agent trace | Nemotron | — | 28/48 (58.33%) | 3848.84 | 6146.27 |
+| Security incidents | Intern | 17/24 (70.83%) | — | 405.06 | 762.04 |
+| Security incidents | Nemotron | 15/24 (62.50%) | — | 1098.08 | 2495.66 |
 
 ## What the pilot covers
 
@@ -69,11 +69,13 @@ The kit's [score function](https://github.com/apolinario/decision-index/blob/25c
 
 ## Runtime and limits
 
-Both checkpoints ran serially at batch size one on Jetson AGX Thor in 120 W mode. Python 3.12, PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1, BF16, SDPA, four CPU threads, seed 42 and three untimed BFCL requests per process. The workflow controller uses its own pinned Python 3.13 environment. An existing model service stayed online. This is a single pass. Treat p95 as descriptive, especially with 24 workflow cases. No simultaneous comparison against the three-pass JevBench numbers is intended.
+Both checkpoints ran serially at batch size one on Jetson AGX Thor in 120 W mode. Python 3.12, PyTorch 2.9.0, CUDA 13.0, Transformers 5.27.1, BF16, SDPA, four CPU threads, seed 42 and three untimed BFCL requests per process. The workflow controller uses its own pinned Python 3.13 environment. Both other GPU inference services were stopped. We checked for external compute processes before each run and sampled during execution. This is a single pass. Treat p95 as descriptive, especially with 24 workflow cases. No simultaneous comparison against the three-pass JevBench numbers is intended.
 
 Both models receive the same state and question order in chunks of at most 16 fields, Intern's request limit. State repeats for each chunk. We recombine all fields before scoring. Intern uses its released DecisionEngine. The longest Decision Index request fit the initial 16,384-token limit. For workflows the runner allows 32,768 tokens and forbids truncation. Nemotron uses the released [throughput layout](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/cb83b363e8cbef0b2345a5f656eee0c5fc820146/README.md#attention-layouts) `state_sees_no_questions` to share a state within each chunk. It validates lengths with the checkpoint's own input limit. This differs from the default independent reads in the original JevBench evaluation and can change predictions. Model templates and token counts differ.
 
 ## Reproduce
+
+Run `python3 replay.py verify results` from the repository root to check the six published reruns without a GPU. The [step-by-step Thor commands](REPLAY.md) include the environment, downloads, isolation check, inference and verification.
 
 Use the pinned [local checkpoints and Thor environment](REPRODUCE.md). Start in a fresh workspace with `STUDY` pointing at this repository, `DATA` holding the checkpoints, and the Thor Python environment active. Keep source data and raw workflow files outside the Git checkout. Use the linked upstream terms for each dataset.
 

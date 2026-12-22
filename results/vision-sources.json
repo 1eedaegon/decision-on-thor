@@ -1,0 +1,48 @@
+[
+  {
+    "dataset": "Lin-Chen/MMStar",
+    "revision": "bc98d668301da7b14f648724866e57302778ab27",
+    "files": {
+      "mmstar.parquet": {
+        "bytes": 41798712,
+        "sha256": "29afd74b0134cfab083a8909b5358577ab18fd41c1e612031577cfb3635531c2"
+      }
+    }
+  },
+  {
+    "dataset": "xai-org/RealworldQA",
+    "revision": "17e7f75e092e47169732462ea3cdfebe911105dd",
+    "files": {
+      "data/test-00000-of-00002.parquet": {
+        "bytes": 337443936,
+        "sha256": "2cf29e308a34e0255f23520796fc04445a01b8baab18686f1a4b3c3943f695b2"
+      },
+      "data/test-00001-of-00002.parquet": {
+        "bytes": 340887239,
+        "sha256": "dac5b9f7cfb947a4865ea3424abfbdb3449d09e0a0b911a787cdc930cefefdc0"
+      }
+    }
+  },
+  {
+    "dataset": "OS-Copilot/ScreenSpot-v2",
+    "revision": "5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c",
+    "files": {
+      "screenspot_desktop_v2.json": {
+        "bytes": 76936,
+        "sha256": "96f494e0b28eead9187c67794b02bde63350b9cb753acc5fc0384fa77c7182a4"
+      },
+      "screenspot_mobile_v2.json": {
+        "bytes": 119098,
+        "sha256": "fdd1595b64179e31407eed5929fa12e80adc6ba2ee372a3802d36da379ea1825"
+      },
+      "screenspot_web_v2.json": {
+        "bytes": 103636,
+        "sha256": "3e89e245d69f56a8e8f430917dc02f95b6fc36f8c8f2836c2cafe4dad10e823d"
+      },
+      "screenspotv2_image.zip": {
+        "bytes": 1331012233,
+        "sha256": "750555b8b06e3898634c610cd904600feb7ec7ca530e625a00c1416a73d829ee"
+      }
+    }
+  }
+]

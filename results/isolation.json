@@ -1,0 +1,98 @@
+{
+  "date_kst": "2026-12-22",
+  "power_mode": "120W",
+  "runner_sha256": {
+    "bench.py": "639bd4c394c15d9c7431d250d7111359096db7ccf2fe768ef4ac13749041b40c",
+    "adapters.py": "63e2b513722341792d30963b3f0dfda869aabb28451cb73712fa349cb98ca94d",
+    "ministral.py": "f43b51363f35ec2775f7f918829e78b7c5db69d624fdbbd41e1f88e713fcbed1",
+    "local_checkpoint.py": "682c0ad30c0ca12822526820c56a4fb08c7f92d2e40cd8d7b7465b9bd6eb54a9",
+    "clef_evals.py": "bc85fdda7b696a5b5a433249ac18905ef8c872af6c07ca291e523f32d51bda19",
+    "workflow_eval.py": "184e806498fac58aadfe51cf05b746443b298a28925a51dd6677df5193931ac3"
+  },
+  "runs": {
+    "nemotron.csv": {
+      "sha256": "f6d9c221d056509e3ab93b68593650be0656aef00c48e5275044f0f643225a96",
+      "start": "2026-12-22T12:10:13+09:00",
+      "end": "2026-12-22T12:14:00+09:00",
+      "samples": 209,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 79.04,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 227,
+      "peak_gpu_temp_c": 70.88,
+      "peak_vin_w": 147.378
+    },
+    "jevstral.csv": {
+      "sha256": "209d8075b3156a707e740b4dc9adc0d924cfeb917ee555792899e2b46c3cca75",
+      "start": "2026-12-22T12:14:05+09:00",
+      "end": "2026-12-22T12:17:03+09:00",
+      "samples": 164,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 79.6,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 177,
+      "peak_gpu_temp_c": 75.47,
+      "peak_vin_w": 152.24
+    },
+    "clef-evals/intern-index.jsonl": {
+      "sha256": "03bca93d3072d27806c3188c086fb621206d47b423bcfb08e04a73907d3b524f",
+      "start": "2026-12-22T12:17:08+09:00",
+      "end": "2026-12-22T12:20:44+09:00",
+      "samples": 201,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 102.71,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 215,
+      "peak_gpu_temp_c": 67.31,
+      "peak_vin_w": 123.216
+    },
+    "clef-evals/nemotron-index.jsonl": {
+      "sha256": "863904dbcde80a6f39731b8cb0f071b20987299b179b146e23e4827a89b88ecb",
+      "start": "2026-12-22T12:20:47+09:00",
+      "end": "2026-12-22T12:30:37+09:00",
+      "samples": 547,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 79.66,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 588,
+      "peak_gpu_temp_c": 81.09,
+      "peak_vin_w": 170.606
+    },
+    "clef-evals/intern-workflows.jsonl": {
+      "sha256": "3f634002f7d3196638c249370fac1dff027a496aab90dd2eff3245a4f5c569c6",
+      "start": "2026-12-22T12:30:42+09:00",
+      "end": "2026-12-22T12:35:21+09:00",
+      "samples": 260,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 102.18,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 278,
+      "peak_gpu_temp_c": 73.0,
+      "peak_vin_w": 129.906
+    },
+    "clef-evals/nemotron-workflows.jsonl": {
+      "sha256": "3a41b18f4b81c553700ab6d8b17709acc924d0983fa4d6743009c6f0d1dd0f96",
+      "start": "2026-12-22T12:35:25+09:00",
+      "end": "2026-12-22T12:58:51+09:00",
+      "samples": 1309,
+      "compute_pids_before": 0,
+      "external_compute_samples": 0,
+      "max_compute_pids": 1,
+      "min_available_gib": 78.59,
+      "peak_gpu_util_pct": 98,
+      "tegra_samples": 1401,
+      "peak_gpu_temp_c": 80.84,
+      "peak_vin_w": 176.038
+    }
+  }
+}

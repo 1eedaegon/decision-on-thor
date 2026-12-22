@@ -1,5 +1,7 @@
 # Reproduce the decision benchmark
 
+Run `python3 replay.py verify results` from the repository root to check the six published reruns without a GPU. The [step-by-step Thor commands](REPLAY.md) include the environment, downloads, isolation check, inference and verification.
+
 The target is one NVIDIA Jetson AGX Thor in 120 W mode, Python 3.12 and a CUDA 13.0 build of PyTorch. Use [the measured versions](requirements.txt). Start in this checkout. Choose a separate directory for data and checkpoints. Only the offline report requires no third-party dependencies.
 
 ## Public data
@@ -45,7 +47,7 @@ Use `$DATA/extra` for the following directories. Keep the two Novyn packages apa
 
 ## Execution
 
-Use one process per command. The Clef-2 command runs its three workloads in sequence. For an isolated run stop other inference jobs first. The original Nemotron and Jevstral runs had a second service resident, as described in [the method](METHOD.md). Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare a separate cache for each verified Qwen4 snapshot. Keeping both caches requires about 82 GB of scratch space. Check the available disk and unified memory first. The loader rejects an existing cache during preparation. Skip that preparation command when reusing a cache from the same snapshot.
+Use one process per command. The Clef-2 command runs its three workloads in sequence. Stop other inference jobs before measuring. Confirm that no other compute processes appear during the run. See the [isolation protocol and results](ISOLATION.md). Allow about 41 GB extra scratch space to concatenate the 128 BF16 PLE pieces in numeric order. A file-backed CPU tensor avoids creating another full copy in unified memory. Prepare a separate cache for each verified Qwen4 snapshot. Keeping both caches requires about 82 GB of scratch space. Check the available disk and unified memory first. The loader rejects an existing cache during preparation. Skip that preparation command when reusing a cache from the same snapshot.
 
 ```bash
 set -eu

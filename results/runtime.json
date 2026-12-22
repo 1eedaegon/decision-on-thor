@@ -80,14 +80,16 @@
     "nemotron": {
       "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
       "observations": 693,
-      "sha256": "d61105838e67ba7e18aa0a56c63d1ca11a76de7e14efe874c1a6396ce737fd25",
-      "other_model_resident": true
+      "sha256": "f6d9c221d056509e3ab93b68593650be0656aef00c48e5275044f0f643225a96",
+      "other_model_resident": false,
+      "date_kst": "2026-12-22"
     },
     "jevstral": {
       "runtime": "2.9.0 13.0 5.27.1 NVIDIA Thor",
       "observations": 693,
-      "sha256": "350ac3b0d824874be16eba684e26374a34434465215761ab993c0b09a13117fa",
-      "other_model_resident": true
+      "sha256": "209d8075b3156a707e740b4dc9adc0d924cfeb917ee555792899e2b46c3cca75",
+      "other_model_resident": false,
+      "date_kst": "2026-12-22"
     }
   },
   "qwen4": {
@@ -254,7 +256,7 @@
     "bench.py": "639bd4c394c15d9c7431d250d7111359096db7ccf2fe768ef4ac13749041b40c",
     "adapters.py": "63e2b513722341792d30963b3f0dfda869aabb28451cb73712fa349cb98ca94d",
     "glimmer.py": "b43b65688628aebbf187b36771a083282121b2f4c096ad3346a9d49f64ae74b2",
-    "ministral.py": "c4eff845652991eddde176b6456624a36ec247a6b479aaa259725a7c152513c6",
+    "ministral.py": "f43b51363f35ec2775f7f918829e78b7c5db69d624fdbbd41e1f88e713fcbed1",
     "local_checkpoint.py": "682c0ad30c0ca12822526820c56a4fb08c7f92d2e40cd8d7b7465b9bd6eb54a9"
   }
 }
